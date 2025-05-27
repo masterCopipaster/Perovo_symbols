@@ -9,8 +9,8 @@ layout symbols_surface
 			dlina := arclength P;
 			shag:=adjust_step(dlina, 0.9u);
 			pickup PenC;
-			t1:=0;
 			forever:
+			    t1 := arctime (cas) of P;
 				t := arctime (cas + shag/6) of P;
 				t2 := arctime (cas + shag/3) of P;
 				if cas + shag >= dlina: t2 := arctime (dlina-epsilon) of P; fi
@@ -19,13 +19,71 @@ layout symbols_surface
 					cycle withcolor (0.7,0.4,0.4);
 				cas := cas + shag;
 				exitif cas > dlina - (2*shag/3); % for rounding errors
-				t1 := (t2);
 			endfor;
 			thdraw P withcolor (0.7,0.4,0.4);
 		enddef;
 		initsymbol("l_u_depression")
 
+		def l_u_depressionold (expr P) =
+			T:=identity;
+			cas := 0;
+			dlina := arclength P;
+			shag:=adjust_step(dlina, 0.9u);
+			pickup PenC;
+			forever:
+				t := arctime (cas) of P;
+				thdraw ((point t of P) --
+					((point t of P) + .3u * unitvector(thdir(P,t) rotated 90))) 
+					withcolor (0.7,0.4,0.4);
+				cas := cas + shag;
+				exitif cas > dlina - (2*shag/3); % for rounding errors
+			endfor;
+			thdraw P withcolor (0.7,0.4,0.4);
+		enddef;
+		initsymbol("l_u_depressionold")
+
+		def l_u_slopeup (expr P) =
+			T:=identity;
+			cas := 0;
+			dlina := arclength P;
+			shag:=adjust_step(dlina, 0.9u);
+			pickup PenC;
+			forever:
+				t := arctime (cas) of P;
+				t1 := arctime (cas + shag/2) of P;
+				thdraw ((point t of P) --
+					((point t of P) + .3u * unitvector(thdir(P,t) rotated 90))) 
+					withcolor (0.7,0.4,0.4);
+				thdraw ((point t1 of P) --
+					((point t1 of P) + .9u * unitvector(thdir(P,t1) rotated 90))) 
+					withcolor (0.7,0.4,0.4);
+				cas := cas + shag;
+				exitif cas > dlina - (2*shag/3); % for rounding errors
+			endfor;
+			thdraw P withcolor (0.7,0.4,0.4);
+		enddef;
+		initsymbol("l_u_slopeup")
+
+		def l_u_slopedown (expr P) =
+			pickup PenC;
+			thdrawoptions(dashed withdots scaled (0.5 * optical_zoom) withpen PenB);
+			thdraw P withcolor (0.7,0.4,0.4);
+			thdrawoptions();
+		enddef;
+		initsymbol("l_u_slopedown")
+
+		def l_u_dump (expr P) =
+			pickup PenC;
+			thdrawoptions(dashed evenly scaled optical_zoom withpen PenB);
+			thdraw P withcolor (0.7,0.4,0.4);
+			thdrawoptions();
+		enddef;
+		initsymbol("l_u_dump")
 
 endlayout
 
 text ru "line u:depression" "провальная воронка"
+text ru "line u:depressionold" "'заплывшая' воронка"
+text ru "line u:slopeup" "откос (верх)"
+text ru "line u:slopedown" "откос (низ)"
+text ru "line u:dump" "отвал"

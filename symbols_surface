@@ -13,14 +13,14 @@ layout symbols_surface
 			    t1 := arctime (cas) of P;
 				t := arctime (cas + shag/6) of P;
 				t2 := arctime (cas + shag/3) of P;
-				if cas + shag >= dlina: t2 := arctime (dlina-epsilon) of P; fi
+			%	if cas + shag >= dlina: t2 := arctime (dlina-epsilon) of P; fi
 				thfill (subpath (t1,t2) of P) --
 					((point t of P) + .3u * unitvector(thdir(P,t) rotated 90)) --
-					cycle withcolor (0.7,0.4,0.4);
+					cycle withcolor (0.8,0.8,0.8);
 				cas := cas + shag;
 				exitif cas > dlina - (2*shag/3); % for rounding errors
 			endfor;
-			thdraw P withcolor (0.7,0.4,0.4);
+			thdraw P withcolor (0.8,0.8,0.8);
 		enddef;
 		initsymbol("l_u_depression")
 
@@ -34,11 +34,11 @@ layout symbols_surface
 				t := arctime (cas) of P;
 				thdraw ((point t of P) --
 					((point t of P) + .3u * unitvector(thdir(P,t) rotated 90))) 
-					withcolor (0.7,0.4,0.4);
+					withcolor (0.8,0.8,0.8);
 				cas := cas + shag;
 				exitif cas > dlina - (2*shag/3); % for rounding errors
 			endfor;
-			thdraw P withcolor (0.7,0.4,0.4);
+			thdraw P withcolor (0.8,0.8,0.8);
 		enddef;
 		initsymbol("l_u_depressionold")
 
@@ -53,21 +53,21 @@ layout symbols_surface
 				t1 := arctime (cas + shag/2) of P;
 				thdraw ((point t of P) --
 					((point t of P) + .3u * unitvector(thdir(P,t) rotated 90))) 
-					withcolor (0.7,0.4,0.4);
+					withcolor (0.8,0.8,0.8);
 				thdraw ((point t1 of P) --
 					((point t1 of P) + .9u * unitvector(thdir(P,t1) rotated 90))) 
-					withcolor (0.7,0.4,0.4);
+					withcolor (0.8,0.8,0.8);
 				cas := cas + shag;
 				exitif cas > dlina - (2*shag/3); % for rounding errors
 			endfor;
-			thdraw P withcolor (0.7,0.4,0.4);
+			thdraw P withcolor (0.8,0.8,0.8);
 		enddef;
 		initsymbol("l_u_slopeup")
 
 		def l_u_slopedown (expr P) =
-			pickup PenC;
+			pickup PenA;
 			thdrawoptions(dashed withdots scaled (0.5 * optical_zoom) withpen PenB);
-			thdraw P withcolor (0.7,0.4,0.4);
+			thdraw P withcolor (0.8,0.8,0.8);
 			thdrawoptions();
 		enddef;
 		initsymbol("l_u_slopedown")
@@ -75,10 +75,13 @@ layout symbols_surface
 		def l_u_dump (expr P) =
 			pickup PenC;
 			thdrawoptions(dashed evenly scaled optical_zoom withpen PenB);
-			thdraw P withcolor (0.7,0.4,0.4);
+			thdraw P withcolor (0.8,0.8,0.8);
 			thdrawoptions();
 		enddef;
 		initsymbol("l_u_dump")
+		
+%		let p_u_depresdepth = p_ altitude
+%		initsymbol("p_u_depresdepth");
 
 endlayout
 
@@ -87,3 +90,5 @@ text ru "line u:depressionold" "'заплывшая' воронка"
 text ru "line u:slopeup" "откос (верх)"
 text ru "line u:slopedown" "откос (низ)"
 text ru "line u:dump" "отвал"
+
+#text ru "point u:depresdepth" "глубина воронки"
